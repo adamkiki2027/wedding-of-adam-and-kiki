@@ -466,7 +466,7 @@ var UNDANGAN = {
   </section>
 
   <section class="s-qr" id="sQr" hidden>
-    <h2 class="title rv">Kartu Masuk</h2>
+    <h2 class="title rv">Kartu Kehadiran</h2>
     <p class="rv">Tunjukkan QR ini kepada penerima tamu saat hadir.</p>
     <div class="rv zoom" id="qrSlot"></div>
     <button class="btn btn-light rv" id="btnSave2" type="button" style="margin-top:18px">⬇ Simpan QR</button>
@@ -641,7 +641,7 @@ var UNDANGAN = {
       '<div class="c-ey">The Wedding of</div><div class="c-cp">' + esc(U.pasangan) + '</div><div class="c-dt js-dt">' + esc(tglSingkat()) + '</div>' +
       '<div class="c-div"></div><div class="c-to">Kepada Yth. Bapak/Ibu/Saudara/i</div><div class="c-nm js-nm">' + esc(G.nama || 'Tamu Undangan') + '</div>' +
       (U.catatanNama ? '<div class="c-maaf">' + esc(U.catatanNama) + '</div>' : '') + '</div>' +
-      (hasQR ? '<div class="c-qrbox"><div class="js-qr"></div><div class="c-qrcap">KARTU MASUK<br>tunjukkan saat hadir</div><div class="c-id">' + esc(G.id) + '</div></div>'
+      (hasQR ? '<div class="c-qrbox"><div class="js-qr"></div><div class="c-qrcap">KARTU KEHADIRAN<br>tunjukkan saat hadir</div><div class="c-id">' + esc(G.id) + '</div></div>'
              : '<div><img class="c-orchid" src="aset/anggrek.webp" alt=""></div>') +
       '</div>';
   }
@@ -769,11 +769,11 @@ var UNDANGAN = {
       var q = qrCanvas(G.qrText, 560), qs = 560, qx = (W - qs) / 2, qy = y + 10;
       c.fillStyle = '#fff'; c.fillRect(qx - 20, qy - 20, qs + 40, qs + 40);
       c.imageSmoothingEnabled = false; c.drawImage(q, qx, qy, qs, qs);
-      c.fillStyle = '#9c5a73'; c.font = '600 28px "League Spartan", sans-serif'; c.fillText('KARTU MASUK • ' + G.id, W / 2, qy + qs + 70);
+      c.fillStyle = '#9c5a73'; c.font = '600 28px "League Spartan", sans-serif'; c.fillText('KARTU KEHADIRAN • ' + G.id, W / 2, qy + qs + 70);
       c.font = '28px Alegreya, serif'; c.fillText('Tunjukkan QR ini kepada penerima tamu', W / 2, qy + qs + 112);
       cv.toBlob(function (b) {
-        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'Kartu-Masuk-' + (G.nama || G.id).replace(/[^A-Za-z0-9]+/g, '-') + '.png';
-        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Kartu masuk disimpan');
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'Kartu-Kehadiran-' + (G.nama || G.id).replace(/[^A-Za-z0-9]+/g, '-') + '.png';
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Kartu kehadiran disimpan');
       }, 'image/png');
     };
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
