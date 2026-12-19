@@ -130,7 +130,8 @@
   .qrc { position: absolute; top: 50%; left: 50%; width: min(76vw, 310px); width: min(76cqw, 310px); padding: 22px 22px 18px; box-sizing: border-box; text-align: center; opacity: 0; pointer-events: none;
          transform: translate(-50%,-50%); color: #5a1838; border-radius: 26px; background: rgba(255,250,246,.93); border: 1.5px solid rgba(214,120,160,.4); box-shadow: 0 18px 50px rgba(90,30,50,.3); }
   .qrc .h { font: 600 11px "League Spartan", sans-serif; letter-spacing: .45em; text-transform: uppercase; color: #c04a80; }
-  .qrc .nm2 { font-family: "Pinyon Script", cursive; font-size: 36px; line-height: 1.15; margin: 4px 0 10px; }
+  .qrc .nm2 { font-family: "Pinyon Script", cursive; font-size: 30px; line-height: 1.15; margin: 4px 0 10px; }
+  .qrc .nm2.pj { font-size: 25px; } .qrc .nm2.pj2 { font-size: 21px; }
   .qrc .qbox { width: 72%; margin: 0 auto; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.9), 0 4px 18px rgba(90,30,50,.15); }
   .qrc .qbox canvas { position: static; inset: auto; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
   .qrc .i { font: italic 500 15px/1.35 "Cormorant Garamond", Georgia, serif; margin-top: 12px; color: #7a4a5e; }
@@ -1134,7 +1135,7 @@ window.UNDANGAN_B = {
   const ON = { ev: true, gf: true, qr: false, ww: true };
   function applyGuest() {
     const nm = G.nama || 'Our Beloved Guest';
-    $('coverName').textContent = nm; $('qrNama').textContent = G.nama || 'Guest';
+    $('coverName').textContent = nm; $('qrNama').textContent = G.nama || 'Guest'; { const L = (G.nama || '').length; $('qrNama').classList.toggle('pj', L > 18 && L <= 30); $('qrNama').classList.toggle('pj2', L > 30); }
     $('evList').innerHTML = acaraTamu().map(a => `<div class="e"><div class="n">${esc(a.nama)}</div><div class="d">${esc(a.tanggal)}</div><div class="j">${esc(a.jam)}</div><div class="p">${a.tempat}</div>${a.peta ? `<a class="map" href="${esc(a.peta)}" target="_blank" rel="noopener">Open Map</a>` : ''}</div>`).join('');
     ON.gf = G.kado !== false; ON.qr = qrOn();
     $('goGf').style.display = ON.gf ? '' : 'none'; $('goQr').style.display = ON.qr ? '' : 'none';
@@ -1201,7 +1202,7 @@ window.UNDANGAN_B = {
     c.strokeStyle = 'rgba(192,74,128,.45)'; c.lineWidth = 4; c.strokeRect(30, 30, Wc - 60, Hc - 60);
     c.textAlign = 'center'; c.fillStyle = '#c04a80'; c.font = '600 30px "League Spartan", sans-serif';
     c.fillText('A T T E N D A N C E   P A S S', Wc / 2, 130);
-    c.fillStyle = '#5a1838'; c.font = '96px "Pinyon Script", cursive'; c.fillText($('qrNama').textContent, Wc / 2, 250);
+    c.fillStyle = '#5a1838'; { const t = $('qrNama').textContent; let fs = 84; c.font = fs + 'px "Pinyon Script", cursive'; while (c.measureText(t).width > Wc - 120 && fs > 44) { fs -= 4; c.font = fs + 'px "Pinyon Script", cursive'; } c.fillText(t, Wc / 2, 250); }
     const q = $('qrBox').querySelector('canvas'), qs = 560; c.fillStyle = '#fff'; c.fillRect((Wc - qs) / 2 - 20, 300, qs + 40, qs + 40); c.imageSmoothingEnabled = false;
     c.drawImage(q, (Wc - qs) / 2, 320, qs, qs);
     c.fillStyle = '#7a4a5e'; c.font = 'italic 500 36px "Cormorant Garamond", Georgia, serif'; c.fillText('Please show this QR code at the reception desk.', Wc / 2, 960);
