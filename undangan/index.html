@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e3d9c8">
+<title>The Wedding of Adam & Kiki</title>
+<!-- Pratinjau link WhatsApp (link tamu selalu lewat halaman ini) -->
+<meta name="description" content="Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i di hari bahagia kami. 03 Juli 2027 (Pelaihari) & 05 Desember 2027 (Solo).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Wedding of Adam & Kiki">
+<meta property="og:title" content="The Wedding of Adam & Kiki 💌">
+<meta property="og:description" content="Kepada Yth. Bapak/Ibu/Saudara/i — dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda di hari bahagia kami. 03 Juli 2027 (Pelaihari) & 05 Desember 2027 (Solo).">
+<meta property="og:url" content="https://adamkiki2027.github.io/wedding-of-adam-and-kiki/undangan/">
+<meta property="og:image" content="https://adamkiki2027.github.io/wedding-of-adam-and-kiki/undangan/aset/preview.jpg">
+<meta property="og:image:secure_url" content="https://adamkiki2027.github.io/wedding-of-adam-and-kiki/undangan/aset/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Undangan pernikahan Adam & Kiki">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://adamkiki2027.github.io/wedding-of-adam-and-kiki/undangan/aset/preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=League+Spartan:wght@500&display=swap" rel="stylesheet">
+<script src="../config.js"></script>
+<script>
+/* ============================================================
+   ⚙️ PENGATURAN PENGARAH UNDANGAN (satu link, dua undangan)
+   ============================================================ */
+var RUTE = {
+  acaraB: ['Ngunduh Mantu'], // tamu yang diundang ke salah satu acara ini → undangan B
+                             // (kolom "Diundang ke" kosong = semua acara → juga B)
+  A: 'a.html',               // undangan A (Akad Nikah & Ramah Tamah, Pelaihari)
+  B: 'b.html',               // undangan B (Ngunduh Mantu, Solo)
+  tanpaId: 'B',              // link tanpa ?id= (link umum) dibuka sebagai undangan ini
+  gagal: 'B'                 // bila server tidak bisa dihubungi & belum pernah dibuka di HP ini
+};
+</script>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; place-items: center; background: radial-gradient(ellipse at center, #efe6d6 0%, #e3d9c8 60%, #d6c8b2 100%); color: #b0185a; font-family: "League Spartan", sans-serif; overflow: hidden; }
+  .box { text-align: center; animation: in .8s ease both; }
+  .nm { font-family: "Pinyon Script", cursive; font-size: 46px; line-height: 1.1; }
+  .sub { font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: #8a6a55; margin-bottom: 6px; }
+  .dots { margin-top: 18px; display: flex; gap: 8px; justify-content: center; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #d6246e; opacity: .25; animation: d 1.2s infinite; }
+  .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; }
+  .msg { margin-top: 14px; font-size: 12px; color: #8a6a55; min-height: 16px; letter-spacing: .04em; }
+  @keyframes d { 50% { opacity: 1; transform: translateY(-3px); } }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="sub">The Wedding of</div>
+  <div class="nm">Adam &amp; Kiki</div>
+  <div class="dots"><i></i><i></i><i></i></div>
+  <div class="msg" id="msg"></div>
+</div>
+<noscript><p style="text-align:center"><a href="a.html">Buka undangan</a></p></noscript>
+<script>
+(function () {
+  'use strict';
+  var qs = location.search, hash = location.hash;
+  var ID = (new URLSearchParams(qs).get('id') || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  var API = (window.GB_CONFIG || {}).API_URL || '';
+  var done = false;
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function msg(t) { document.getElementById('msg').textContent = t; }
+
+  /* pastikan file undangan B sudah ada; kalau belum, semua tamu ke A */
+  function exists(file) {
+    var key = 'gb_ada_' + file;
+    try { var c = sessionStorage.getItem(key); if (c) return Promise.resolve(c === '1'); } catch (e) {}
+    return fetch(file, { method: 'HEAD', cache: 'no-store' }).then(function (r) { return r.ok; }, function () { return true; })
+      .then(function (ok) { try { sessionStorage.setItem(key, ok ? '1' : '0'); } catch (e) {} return ok; });
+  }
+  function go(which) {
+    if (done) return; done = true;
+    var file = which === 'B' ? RUTE.B : RUTE.A;
+    var p = which === 'B' ? exists(RUTE.B) : Promise.resolve(true);
+    p.then(function (ok) { location.replace((ok ? file : RUTE.A) + qs + hash); });
+  }
+  function pilih(acara) {
+    var list = (acara || []).map(function (x) { return String(x).toLowerCase().trim(); }).filter(Boolean);
+    if (!list.length) return 'B'; // kosong = semua acara
+    var need = RUTE.acaraB.map(function (x) { return String(x).toLowerCase(); });
+    return list.some(function (a) { return need.some(function (n) { return a.indexOf(n) >= 0 || n.indexOf(a) >= 0; }); }) ? 'B' : 'A';
+  }
+  function call(n) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 7000);
+    return fetch(API, { method: 'POST', body: JSON.stringify({ action: 'undangan', id: ID }), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) { clearTimeout(t); var j = JSON.parse(txt); if (!j.ok) { var e = new Error(j.error); e.final = true; throw e; } return j.data; })
+      .catch(function (e) {
+        clearTimeout(t);
+        if (e.final || n >= 2) throw e;
+        if (n === 0) msg('Menyiapkan undangan…');
+        return new Promise(function (ok) { setTimeout(ok, 1200 * (n + 1)); }).then(function () { return call(n + 1); });
+      });
+  }
+
+  if (!ID || !API) { go(RUTE.tanpaId); return; }
+  var lama = ls('gb_route_' + ID);
+  call(0).then(function (d) {
+    if (!d) { go(RUTE.tanpaId); return; }
+    var r = pilih(d.acara);
+    ls('gb_route_' + ID, r);
+    // simpan data tamu agar undangan langsung menampilkan nama tanpa menunggu server
+    ls('gb_inv_' + ID, JSON.stringify({ nama: d.nama, jumlahUndangan: d.jumlahUndangan, acara: d.acara || [], kado: d.kado !== false }));
+    go(r);
+  }).catch(function () { go(lama || RUTE.gagal); });
+})();
+</script>
+</body>
+</html>
