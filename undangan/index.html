@@ -29,10 +29,11 @@
    ⚙️ PENGATURAN PENGARAH UNDANGAN (satu link, dua undangan)
    ============================================================ */
 var RUTE = {
+  // Pilihan utama: kolom "Undangan" (A/B) yang diatur per tamu di halaman Kirim Undangan.
+  // Aturan di bawah hanya dipakai bila kolom itu masih kosong (tamu lama):
   acaraB: ['Ngunduh Mantu'], // tamu yang diundang ke salah satu acara ini → undangan B
-                             // (kolom "Diundang ke" kosong = semua acara → juga B)
-  A: 'a.html',               // undangan A (Akad Nikah & Ramah Tamah, Pelaihari)
-  B: 'b.html',               // undangan B (Ngunduh Mantu, Solo)
+  A: 'a.html',               // undangan A (amplop & kartu klasik)
+  B: 'b.html',               // undangan B (cerita animasi)
   tanpaId: 'B',              // link tanpa ?id= (link umum) dibuka sebagai undangan ini
   gagal: 'B'                 // bila server tidak bisa dihubungi & belum pernah dibuka di HP ini
 };
@@ -106,10 +107,10 @@ var RUTE = {
   var lama = ls('gb_route_' + ID);
   call(0).then(function (d) {
     if (!d) { go(RUTE.tanpaId); return; }
-    var r = pilih(d.acara);
+    var r = (d.undangan === 'A' || d.undangan === 'B') ? d.undangan : pilih(d.acara);
     ls('gb_route_' + ID, r);
     // simpan data tamu agar undangan langsung menampilkan nama tanpa menunggu server
-    ls('gb_inv_' + ID, JSON.stringify({ nama: d.nama, jumlahUndangan: d.jumlahUndangan, acara: d.acara || [], kado: d.kado !== false }));
+    ls('gb_inv_' + ID, JSON.stringify({ nama: d.nama, jumlahUndangan: d.jumlahUndangan, acara: d.acara || [], kado: d.kado !== false, qrText: d.qrText || '', rsvp: d.rsvp || '', jumlahRsvp: d.jumlahRsvp || 0 }));
     go(r);
   }).catch(function () { go(lama || RUTE.gagal); });
 })();
