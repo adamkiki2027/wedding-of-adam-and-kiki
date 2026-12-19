@@ -89,6 +89,10 @@
   .ev.on .ck { background:var(--sage); border-color:var(--sage); }
   .ev .ck svg { opacity:0; } .ev.on .ck svg { opacity:1; }
   .ev b { font-size:14.5px; } .ev small { display:block; color:var(--ink2); font-size:12px; margin-top:1px; }
+  .seg { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .seg button { text-align:left; border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:10px 12px; cursor:pointer; font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; }
+  .seg button b { display:block; font-size:14.5px; } .seg button small { display:block; color:var(--ink2); font-size:12px; margin-top:2px; }
+  .seg button.on { border-color:var(--sage); background:rgba(122,154,110,.1); box-shadow:inset 0 0 0 1px var(--sage); }
   .tog { display:flex; align-items:center; gap:12px; border:1.5px solid var(--line); border-radius:14px; padding:12px; margin-top:14px; cursor:pointer; }
   .tog .t { flex:1; } .tog b { font-size:14.5px; } .tog small { display:block; color:var(--ink2); font-size:12px; margin-top:2px; line-height:1.4; }
   .sw { width:48px; height:28px; border-radius:99px; background:#d9d0c6; position:relative; flex:none; transition:.2s; }
@@ -177,6 +181,11 @@
     <div class="row2">
       <div><label class="l">Kategori</label><input class="input" id="fKat" list="katList" placeholder="mis. Teman Kantor"><datalist id="katList"></datalist></div>
       <div><label class="l">Meja / Sesi</label><input class="input" id="fMeja" placeholder="opsional"></div>
+    </div>
+    <label class="l">Tampilan undangan</label>
+    <div class="seg" id="fInv" role="radiogroup" aria-label="Tampilan undangan">
+      <button type="button" data-v="A" role="radio"><b>Undangan A</b><small>Amplop &amp; kartu klasik</small></button>
+      <button type="button" data-v="B" role="radio"><b>Undangan B</b><small>Cerita animasi kita</small></button>
     </div>
     <div class="tog on" id="fKado" role="switch" aria-checked="true" tabindex="0">
       <div class="t"><b>Tampilkan amplop &amp; kado</b><small>Matikan jika undangan ini hanya pemberitahuan, tanpa nomor rekening.</small></div>
@@ -322,6 +331,7 @@
         '<div class="badges">' +
           (g.kirim ? '<span class="bd ok">✓ Terkirim</span>' : '<span class="bd">Belum kirim</span>') +
           (r === 'hadir' ? '<span class="bd ok dot">Hadir' + (g.jumlahRsvp ? ' · ' + g.jumlahRsvp + ' org' : '') + '</span>' : r === 'tidak' ? '<span class="bd no dot">Tidak hadir</span>' : '<span class="bd pend dot">Belum RSVP</span>') +
+          (g.undangan === 'B' ? '<span class="bd">Undangan B</span>' : '<span class="bd">Undangan A</span>') +
           (g.kado ? '' : '<span class="bd">Tanpa kado</span>') +
           (g.phone ? '' : '<span class="bd no">No WA kosong</span>') +
         '</div></div>' +
@@ -382,6 +392,9 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheets(); });
 
   /* ---------- form tambah / ubah ---------- */
+  function setInv(v) { Array.prototype.forEach.call($('fInv').querySelectorAll('button'), function (b) { var on = b.getAttribute('data-v') === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); }
+  function getInv() { var b = $('fInv').querySelector('button.on'); return b ? b.getAttribute('data-v') : 'A'; }
+  Array.prototype.forEach.call($('fInv').querySelectorAll('button'), function (b) { b.onclick = function () { setInv(b.getAttribute('data-v')); }; });
   function setTog(on) { var t = $('fKado'); t.classList.toggle('on', on); t.setAttribute('aria-checked', on); }
   $('fKado').onclick = function () { setTog(!this.classList.contains('on')); };
   $('fKado').onkeydown = function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); this.click(); } };
@@ -395,6 +408,7 @@
     $('fKat').value = g ? g.kategori : '';
     $('fMeja').value = g ? g.meja : '';
     setTog(g ? g.kado : true);
+    setInv(g && g.undangan === 'B' ? 'B' : 'A');
     var sel = g && g.acara.length ? g.acara : ACARA;
     $('fEvents').innerHTML = ACARA.map(function (a, i) {
       var on = sel.indexOf(a) >= 0;
@@ -409,7 +423,7 @@
   $('form').onsubmit = function (e) {
     e.preventDefault();
     var acara = Array.prototype.map.call($('fEvents').querySelectorAll('input:checked'), function (c) { return c.value; });
-    var t = { id: EDIT ? EDIT.id : '', nama: $('fNama').value.trim(), noWa: $('fWa').value.trim(), jumlah: $('fJml').value, kategori: $('fKat').value.trim(), meja: $('fMeja').value.trim(), acara: acara, kado: $('fKado').classList.contains('on') };
+    var t = { id: EDIT ? EDIT.id : '', nama: $('fNama').value.trim(), noWa: $('fWa').value.trim(), jumlah: $('fJml').value, kategori: $('fKat').value.trim(), meja: $('fMeja').value.trim(), acara: acara, kado: $('fKado').classList.contains('on'), undangan: getInv() };
     if (!t.nama) { $('fErr').textContent = 'Nama wajib diisi'; $('fNama').focus(); return; }
     if (!acara.length) { $('fErr').textContent = 'Pilih minimal satu acara'; return; }
     if (t.noWa && t.noWa.replace(/\D/g, '').length < 9) { $('fErr').textContent = 'No WhatsApp sepertinya belum lengkap'; $('fWa').focus(); return; }
